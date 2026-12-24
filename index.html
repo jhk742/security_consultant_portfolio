@@ -251,6 +251,63 @@
             overflow-wrap: anywhere;
         }
 
+        .project .project-role {
+            margin: 0 0 12px;
+            color: var(--ink);
+            font-size: 0.9rem;
+            line-height: 1.65;
+        }
+
+        .project-role strong {
+            color: var(--teal);
+            font-weight: 750;
+        }
+
+        .responsibilities {
+            width: 100%;
+            margin: 0;
+            padding-left: 1.15rem;
+            color: #40584e;
+            font-size: 0.91rem;
+            line-height: 1.7;
+        }
+
+        .responsibilities li {
+            padding-left: 2px;
+            word-break: keep-all;
+            overflow-wrap: anywhere;
+        }
+
+        .responsibilities li + li {
+            margin-top: 7px;
+        }
+
+        .responsibilities li::marker {
+            color: var(--accent);
+        }
+
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            width: 100%;
+            margin: 21px 0 24px;
+            padding: 0;
+            list-style: none;
+        }
+
+        .tech-tags li {
+            padding: 4px 10px;
+            border: 1px solid #d7e7dd;
+            border-radius: 6px;
+            background-color: #eef6ef;
+            color: var(--teal);
+            font-size: 0.76rem;
+            font-weight: 650;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
         .actions {
             display: flex;
             flex-wrap: wrap;
@@ -394,11 +451,32 @@
                 <span class="number">PROJECT 01</span>
 
                 <h3>정보시스템 취약점 진단 및 모의해킹 </h3>
-                <h3 class="subtitle">(Assessing Information System Vulnerabilties / PenTesting</h3>
+                <h3 class="subtitle">(Information Systems Vulnerability Assessment / Pentesting</h3>
 
                 <p>
                     Linux, Windows, 취약점 진단 및 개선
                 </p>
+
+                <p class="project-role">
+                    <strong>담당 역할:</strong> 팀장 / 웹·DB 보안 담당
+                </p>
+
+                <ul class="responsibilities">
+                    <li>OWASP WSTG 기반 웹 취약점 진단</li>
+                    <li>SQL Injection, Stored XSS, 인증·세션 취약점 재현 및 분석</li>
+                    <li>Secure Coding 및 다계층 보안대책 적용</li>
+                    <li>보안 개선 효과 검증 및 재진단</li>
+                    <li>취약점 진단 보고서 및 개선 권고안 작성</li>
+                </ul>
+
+                <ul class="tech-tags">
+                    <li>Burp Suite</li>
+                    <li>Wireshark</li>
+                    <li>Kali Linux</li>
+                    <li>PHP</li>
+                    <li>MariaDB</li>
+                    <li>ModSecurity</li>
+                </ul>
 
                 <div class="actions">
                     <a href="project03.pdf"
@@ -426,6 +504,27 @@
                     AS-IS 분석, TO-BE 설계 및 구축,
                     취약점 진단, 개선, 이행점검
                 </p>
+
+                <p class="project-role">
+                    <strong>담당 역할:</strong> PM / 보안솔루션 담당
+                </p>
+
+                <ul class="responsibilities">
+                    <li>RFP 요구사항 분석 및 AS-IS 보안 위험 식별</li>
+                    <li>TO-BE 보안 아키텍처 및 접근통제 정책 설계</li>
+                    <li>Firewall·IPS·WAF 구축 및 보안정책 검증</li>
+                    <li>보안장비 취약점 진단·개선·이행점검</li>
+                    <li>Firewall 이중화 및 장애 분석·잔여 위험 평가</li>
+                </ul>
+
+                <ul class="tech-tags">
+                    <li>pfSense</li>
+                    <li>Suricata</li>
+                    <li>ModSecurity</li>
+                    <li>OWASP CRS</li>
+                    <li>CARP</li>
+                    <li>GNS3</li>
+                </ul>
 
                 <div class="actions">
                     <a href="project04.pdf"
