@@ -7,14 +7,14 @@
 
     <style>
         :root {
-            --background: #030b10;
-            --surface: #08171e;
-            --surface-hover: #0b2028;
-            --ink: #edf8fa;
-            --muted: #a7bcc4;
-            --accent: #4ae8ea;
-            --teal: #21c8cb;
-            --border: rgba(112, 204, 213, 0.20);
+            --background: #050b07;
+            --surface: #0b1510;
+            --surface-hover: #12221a;
+            --ink: #edf9ef;
+            --muted: #afc6b1;
+            --accent: #7cf199;
+            --green: #46d76b;
+            --border: rgba(115, 193, 130, 0.20);
             --radius: 14px;
         }
 
@@ -31,7 +31,8 @@
                          "Malgun Gothic", -apple-system, BlinkMacSystemFont,
                          "Segoe UI", sans-serif;
             background:
-                radial-gradient(ellipse at 82% 24%, rgba(16, 79, 91, 0.13), transparent 48%),
+                radial-gradient(ellipse at 82% 24%, rgba(32, 112, 52, 0.13), transparent 48%),
+                repeating-linear-gradient(0deg, transparent 0 5px, rgba(130, 255, 145, 0.014) 5px 6px),
                 var(--background);
             color: var(--ink);
             -webkit-font-smoothing: antialiased;
@@ -46,8 +47,8 @@
             overflow: hidden;
             min-height: 495px;
             padding: 68px 32px 59px;
-            background-color: #020b10;
-            border-top: 1px solid rgba(74, 232, 234, 0.30);
+            background-color: #040906;
+            border-top: 1px solid rgba(124, 241, 153, 0.30);
         }
 
         header::before {
@@ -57,12 +58,12 @@
             inset: 0;
             pointer-events: none;
             background-image:
-                linear-gradient(90deg, rgba(3, 11, 16, 0.96) 0%,
-                    rgba(3, 11, 16, 0.66) 43%,
-                    rgba(3, 11, 16, 0.10) 76%,
-                    rgba(3, 11, 16, 0.02) 100%),
-                linear-gradient(0deg, #030b10 0%, transparent 30%),
-                url("cyber-hero.png");
+                linear-gradient(90deg, rgba(5, 11, 7, 0.96) 0%,
+                    rgba(5, 11, 7, 0.66) 43%,
+                    rgba(5, 11, 7, 0.10) 76%,
+                    rgba(5, 11, 7, 0.02) 100%),
+                linear-gradient(0deg, #050b07 0%, transparent 30%),
+                url("cyber-hero-green.png");
             background-position: center, center, center right;
             background-size: cover, cover, auto 118%;
             background-repeat: no-repeat;
@@ -74,7 +75,7 @@
             inset: auto 0 0;
             height: 1px;
             background: linear-gradient(90deg,
-                transparent, rgba(74, 232, 234, 0.30), transparent);
+                transparent, rgba(124, 241, 153, 0.30), transparent);
         }
 
         .header-inner {
@@ -92,9 +93,10 @@
             align-items: center;
             gap: 14px;
             margin: 0 0 15px;
-            color: #8cf2f2;
+            color: #a1f9ab;
             font-size: 0.76rem;
             font-weight: 700;
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
             letter-spacing: 0.2em;
         }
 
@@ -104,12 +106,12 @@
             height: 26px;
             border-radius: 2px;
             background: var(--accent);
-            box-shadow: 0 0 14px rgba(74, 232, 234, 0.5);
+            box-shadow: 0 0 14px rgba(124, 241, 153, 0.5);
         }
 
         header h1 {
             margin: 0 0 10px;
-            color: #f9feff;
+            color: #f8fff9;
             font-size: clamp(2rem, 4.8vw, 3.75rem);
             font-weight: 800;
             line-height: 1.15;
@@ -119,14 +121,14 @@
 
         .role {
             margin: 0 0 5px;
-            color: #d9ebef;
+            color: #dceee0;
             font-size: clamp(0.98rem, 1.95vw, 1.15rem);
             font-weight: 500;
         }
 
         .role + .role {
             margin-bottom: 22px;
-            color: #abc6ce;
+            color: #b6cdbb;
         }
 
         /* EDUCATION & DISTINCTIONS */
@@ -153,12 +155,12 @@
         }
 
         .credential strong {
-            color: #f0f9fa;
+            color: #f0faf1;
             font-weight: 700;
         }
 
         .credential .degree {
-            color: #cadde2;
+            color: #d2e2d4;
         }
 
         .credential.award {
@@ -166,7 +168,7 @@
         }
 
         .credential.award .degree {
-            color: #6eeced;
+            color: #a2ffac;
             font-weight: 650;
         }
 
@@ -174,8 +176,8 @@
             display: inline-block;
             margin: 0;
             padding-top: 14px;
-            border-top: 1px solid rgba(101, 192, 204, 0.28);
-            color: #cedde1;
+            border-top: 1px solid rgba(103, 190, 125, 0.28);
+            color: #d1e2d3;
             font-size: 0.91rem;
             letter-spacing: 0.01em;
             overflow-wrap: anywhere;
@@ -183,7 +185,7 @@
 
         .header-inner > p:last-child {
             margin: 8px 0 0;
-            color: #9eb9c0;
+            color: #9fb7a4;
             font-size: 0.87rem;
         }
 
@@ -201,10 +203,11 @@
             align-items: center;
             gap: 16px;
             margin: 0 0 25px;
-            color: #f0fbfc;
+            color: #f2fff3;
             font-size: clamp(1.05rem, 2.35vw, 1.34rem);
             font-weight: 800;
-            letter-spacing: 0.12em;
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+            letter-spacing: 0.10em;
             line-height: 1.4;
         }
 
@@ -214,7 +217,7 @@
             height: 2px;
             flex-shrink: 0;
             background-color: var(--accent);
-            box-shadow: 0 0 12px rgba(74, 232, 234, 0.35);
+            box-shadow: 0 0 12px rgba(124, 241, 153, 0.35);
         }
 
         .container h2::after {
@@ -227,6 +230,7 @@
         .projects {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
+            align-items: start;
             gap: 24px;
         }
 
@@ -240,8 +244,8 @@
             overflow: hidden;
             padding: 30px;
             background:
-                radial-gradient(ellipse at 100% 0%, rgba(32, 192, 202, 0.09), transparent 50%),
-                linear-gradient(145deg, #0c1c24, #071319 72%);
+                radial-gradient(ellipse at 100% 0%, rgba(42, 192, 77, 0.09), transparent 50%),
+                linear-gradient(145deg, #0e1b12, #08120b 72%);
             border: 1px solid var(--border);
             border-radius: var(--radius);
             box-shadow: 0 14px 30px rgba(0, 0, 0, 0.21);
@@ -257,7 +261,7 @@
             width: 48px;
             height: 2px;
             background-color: var(--accent);
-            box-shadow: 0 0 12px rgba(74, 232, 234, 0.5);
+            box-shadow: 0 0 12px rgba(124, 241, 153, 0.5);
         }
 
         /* Subtle layered-square motif, echoing the hero artwork. */
@@ -269,20 +273,20 @@
             z-index: -1;
             width: 132px;
             height: 132px;
-            border: 1px solid rgba(81, 222, 228, 0.14);
+            border: 1px solid rgba(117, 231, 147, 0.14);
             background: linear-gradient(145deg,
-                rgba(38, 183, 192, 0.07), transparent 70%);
-            box-shadow: -20px 20px 0 -1px rgba(29, 146, 156, 0.06),
-                        -40px 40px 0 -1px rgba(25, 167, 175, 0.045);
+                rgba(61, 183, 91, 0.07), transparent 70%);
+            box-shadow: -20px 20px 0 -1px rgba(51, 146, 77, 0.06),
+                        -40px 40px 0 -1px rgba(47, 167, 80, 0.045);
             transform: rotate(45deg) scaleY(0.57);
             pointer-events: none;
         }
 
         .project:hover {
             transform: translateY(-3px);
-            border-color: rgba(74, 232, 234, 0.48);
+            border-color: rgba(124, 241, 153, 0.48);
             box-shadow: 0 15px 35px rgba(0, 0, 0, 0.27),
-                        0 0 24px rgba(35, 204, 210, 0.07);
+                        0 0 24px rgba(60, 204, 105, 0.07);
         }
 
         .number {
@@ -291,12 +295,13 @@
             color: var(--accent);
             font-size: 0.73rem;
             font-weight: 750;
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
             letter-spacing: 0.15em;
         }
 
         .project h3 {
             margin: 0;
-            color: #f0fafa;
+            color: #f2faf3;
             font-size: clamp(1.12rem, 2.25vw, 1.42rem);
             font-weight: 750;
             letter-spacing: -0.035em;
@@ -307,7 +312,7 @@
 
         .project .subtitle {
             margin: 7px 0 0;
-            color: #93b6c0;
+            color: #a5c1aa;
             font-size: 0.9rem;
             font-weight: 500;
             letter-spacing: 0;
@@ -316,7 +321,7 @@
 
         .project p {
             margin: 18px 0 22px;
-            color: #b0c4cc;
+            color: #b4c9b7;
             font-size: 0.96rem;
             line-height: 1.8;
             word-break: keep-all;
@@ -325,13 +330,13 @@
 
         .project .project-role {
             margin: 0 0 13px;
-            color: #d6e7eb;
+            color: #d7e8d8;
             font-size: 0.91rem;
             line-height: 1.65;
         }
 
         .project-role strong {
-            color: #81eff0;
+            color: #93f6a3;
             font-weight: 750;
         }
 
@@ -339,7 +344,7 @@
             width: 100%;
             margin: 0;
             padding-left: 1.15rem;
-            color: #b7cbd1;
+            color: #baccbb;
             font-size: 0.91rem;
             line-height: 1.7;
         }
@@ -370,10 +375,10 @@
 
         .tech-tags li {
             padding: 5px 10px;
-            border: 1px solid rgba(80, 193, 207, 0.24);
+            border: 1px solid rgba(98, 193, 116, 0.24);
             border-radius: 5px;
-            background-color: rgba(28, 123, 136, 0.14);
-            color: #9ce8e8;
+            background-color: rgba(36, 123, 53, 0.14);
+            color: #acf0b4;
             font-size: 0.77rem;
             font-weight: 600;
             line-height: 1.4;
@@ -398,36 +403,36 @@
             justify-content: center;
             min-height: 45px;
             padding: 10px 18px;
-            border: 1px solid #2ac7cb;
+            border: 1px solid #55d77b;
             border-radius: 7px;
-            background: linear-gradient(125deg, #0e6269, #0a303a);
-            color: #f0ffff;
+            background: linear-gradient(125deg, #235d36, #11391f);
+            color: #f3fff4;
             font-size: 0.875rem;
             font-weight: 700;
             text-decoration: none;
             text-align: center;
-            box-shadow: 0 0 14px rgba(33, 200, 203, 0.08);
+            box-shadow: 0 0 14px rgba(70, 215, 107, 0.08);
             transition: background-color 160ms ease, color 160ms ease,
                         border-color 160ms ease, box-shadow 160ms ease;
         }
 
         .button:hover {
-            background: linear-gradient(125deg, #14777e, #0b4751);
-            border-color: #78f3f3;
-            box-shadow: 0 0 20px rgba(33, 200, 203, 0.22);
+            background: linear-gradient(125deg, #2b7844, #17522c);
+            border-color: #9dffa9;
+            box-shadow: 0 0 20px rgba(70, 215, 107, 0.22);
         }
 
         .button.download {
             background: transparent;
-            color: #bde5ea;
-            border-color: rgba(117, 190, 202, 0.38);
+            color: #c8ebcd;
+            border-color: rgba(126, 190, 135, 0.38);
             box-shadow: none;
         }
 
         .button.download:hover {
-            background-color: rgba(32, 164, 179, 0.12);
-            border-color: #3bc8ce;
-            color: #e8ffff;
+            background-color: rgba(50, 164, 77, 0.12);
+            border-color: #68d983;
+            color: #effff0;
         }
 
         .button:focus-visible {
@@ -435,12 +440,181 @@
             outline-offset: 3px;
         }
 
+
+        /* PROJECT 02 — SUPPLEMENTARY DELIVERABLES */
+        .project-resources {
+            width: 100%;
+            margin-top: 20px;
+            border: 1px solid rgba(124, 241, 153, 0.25);
+            border-radius: 9px;
+            background: rgba(7, 19, 11, 0.78);
+            overflow: hidden;
+        }
+
+        .project-resources > summary {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 14px;
+            color: #c1ffca;
+            font-size: 0.93rem;
+            font-weight: 700;
+            line-height: 1.5;
+            cursor: pointer;
+            list-style: none;
+            user-select: none;
+        }
+
+        .project-resources > summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .project-resources > summary:hover {
+            background-color: rgba(70, 215, 107, 0.09);
+        }
+
+        .project-resources > summary:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: -3px;
+        }
+
+        .resource-count {
+            margin-left: auto;
+            color: #a3c3a7;
+            font-size: 0.76rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .resource-chevron {
+            width: 9px;
+            height: 9px;
+            margin: 0 3px 4px 2px;
+            border-right: 2px solid var(--accent);
+            border-bottom: 2px solid var(--accent);
+            transform: rotate(45deg);
+            transition: transform 160ms ease;
+        }
+
+        .project-resources[open] .resource-chevron {
+            transform: rotate(225deg);
+            margin-bottom: 0;
+            margin-top: 4px;
+        }
+
+        .resource-list {
+            margin: 0;
+            padding: 0 14px;
+            list-style: none;
+            border-top: 1px solid var(--border);
+        }
+
+        .resource-item {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            gap: 10px;
+            align-items: center;
+            padding: 13px 0;
+        }
+
+        .resource-item + .resource-item {
+            border-top: 1px solid rgba(115, 193, 130, 0.13);
+        }
+
+        .resource-info {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .resource-type {
+            display: inline-block;
+            flex: 0 0 42px;
+            padding: 4px 0;
+            border: 1px solid rgba(124, 241, 153, 0.24);
+            border-radius: 4px;
+            background: rgba(70, 215, 107, 0.07);
+            color: #98eea7;
+            font-family: "SFMono-Regular", Consolas, monospace;
+            font-size: 0.68rem;
+            line-height: 1.4;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .resource-title {
+            display: block;
+            color: #e1f3e3;
+            font-size: 0.87rem;
+            font-weight: 650;
+            line-height: 1.5;
+            word-break: keep-all;
+            overflow-wrap: anywhere;
+        }
+
+        .resource-note {
+            display: block;
+            margin-top: 3px;
+            color: #9cb6a0;
+            font-size: 0.75rem;
+            line-height: 1.45;
+            overflow-wrap: anywhere;
+        }
+
+        .resource-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            gap: 6px;
+        }
+
+        .resource-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 34px;
+            padding: 6px 9px;
+            border: 1px solid rgba(124, 241, 153, 0.28);
+            border-radius: 5px;
+            background: rgba(70, 215, 107, 0.06);
+            color: #bbf7c4;
+            font-size: 0.73rem;
+            font-weight: 650;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: background-color 160ms ease, border-color 160ms ease;
+        }
+
+        .resource-link:hover {
+            background: rgba(70, 215, 107, 0.14);
+            border-color: var(--accent);
+            color: #f1fff3;
+        }
+
+        .resource-link:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        @media (max-width: 480px) {
+            .resource-item {
+                grid-template-columns: 1fr;
+                gap: 9px;
+            }
+
+            .resource-actions {
+                justify-content: flex-start;
+                padding-left: 52px;
+            }
+        }
+
         footer {
             margin-top: auto;
             padding: 24px;
-            background-color: #041015;
-            border-top: 1px solid rgba(112, 204, 213, 0.13);
-            color: #92aeb7;
+            background-color: #080f0a;
+            border-top: 1px solid rgba(115, 193, 130, 0.13);
+            color: #a1b6a5;
             font-size: 0.8rem;
             text-align: center;
         }
@@ -455,11 +629,11 @@
         @media (max-width: 1050px) {
             header::before {
                 background-image:
-                    linear-gradient(90deg, rgba(3, 11, 16, 0.94) 0%,
-                        rgba(3, 11, 16, 0.78) 52%,
-                        rgba(3, 11, 16, 0.31) 100%),
-                    linear-gradient(0deg, #030b10 0%, transparent 34%),
-                    url("cyber-hero.png");
+                    linear-gradient(90deg, rgba(5, 11, 7, 0.94) 0%,
+                        rgba(5, 11, 7, 0.78) 52%,
+                        rgba(5, 11, 7, 0.31) 100%),
+                    linear-gradient(0deg, #050b07 0%, transparent 34%),
+                    url("cyber-hero-green.png");
             }
         }
 
@@ -471,10 +645,10 @@
 
             header::before {
                 background-image:
-                    linear-gradient(90deg, rgba(3, 11, 16, 0.93),
-                        rgba(3, 11, 16, 0.67)),
-                    linear-gradient(0deg, #030b10 0%, transparent 40%),
-                    url("cyber-hero.png");
+                    linear-gradient(90deg, rgba(5, 11, 7, 0.93),
+                        rgba(5, 11, 7, 0.67)),
+                    linear-gradient(0deg, #050b07 0%, transparent 40%),
+                    url("cyber-hero-green.png");
                 background-position: center, center, 68% center;
             }
 
@@ -517,7 +691,9 @@
 
         @media (prefers-reduced-motion: reduce) {
             .project,
-            .button {
+            .button,
+            .resource-link,
+            .resource-chevron {
                 transition: none;
             }
 
@@ -652,6 +828,82 @@
                         PDF 다운로드
                     </a>
                 </div>
+
+                <!-- PROJECT 02 RESOURCES: upload sanitized versions of the five
+                     files into the same directory as index.html, using the href
+                     filenames below, or edit the href paths to match your files. -->
+                <details class="project-resources">
+                    <summary>
+                        주요 프로젝트 산출물
+                        <span class="resource-count">5개 자료</span>
+                        <span class="resource-chevron" aria-hidden="true"></span>
+                    </summary>
+                    <ul class="resource-list">
+                        <li class="resource-item">
+                            <div class="resource-info">
+                                <span class="resource-type">XLSX</span>
+                                <div>
+                                    <span class="resource-title">보안장비 취약점 상세결과보고서</span>
+                                    <span class="resource-note">개인 수행 · 본점검, 개선조치, 이행점검</span>
+                                </div>
+                            </div>
+                            <div class="resource-actions">
+                                <a class="resource-link" href="jinKim_project2_security_device_assessment.xlsx" download aria-label="보안장비 취약점 상세결과보고서 다운로드">다운로드</a>
+                            </div>
+                        </li>
+                        <li class="resource-item">
+                            <div class="resource-info">
+                                <span class="resource-type">PDF</span>
+                                <div>
+                                    <span class="resource-title">최종 결과보고서</span>
+                                    <span class="resource-note">공동 작성 · PM 및 프로젝트 종합 결과</span>
+                                </div>
+                            </div>
+                            <div class="resource-actions">
+                                <a class="resource-link" href="jinKim_project2_final_report.pdf" target="_blank" rel="noopener" aria-label="최종 결과보고서 보기">보기</a>
+                                <a class="resource-link" href="jinKim_project2_final_report.pdf" download aria-label="최종 결과보고서 다운로드">다운로드</a>
+                            </div>
+                        </li>
+                        <li class="resource-item">
+                            <div class="resource-info">
+                                <span class="resource-type">PDF</span>
+                                <div>
+                                    <span class="resource-title">통합검증 결과보고서</span>
+                                    <span class="resource-note">공동 작성 · 보안정책 및 통합 검증</span>
+                                </div>
+                            </div>
+                            <div class="resource-actions">
+                                <a class="resource-link" href="jinKim_project2_integrated_validation.pdf" target="_blank" rel="noopener" aria-label="통합검증 결과보고서 보기">보기</a>
+                                <a class="resource-link" href="jinKim_project2_integrated_validation.pdf" download aria-label="통합검증 결과보고서 다운로드">다운로드</a>
+                            </div>
+                        </li>
+                        <li class="resource-item">
+                            <div class="resource-info">
+                                <span class="resource-type">PDF</span>
+                                <div>
+                                    <span class="resource-title">AS-IS / TO-BE 논리적 구성도</span>
+                                    <span class="resource-note">팀 산출물 · 보안 아키텍처 및 망 분리</span>
+                                </div>
+                            </div>
+                            <div class="resource-actions">
+                                <a class="resource-link" href="jinKim_project2_as_is_to_be.pdf" target="_blank" rel="noopener" aria-label="AS-IS / TO-BE 논리적 구성도 보기">보기</a>
+                                <a class="resource-link" href="jinKim_project2_as_is_to_be.pdf" download aria-label="AS-IS / TO-BE 논리적 구성도 다운로드">다운로드</a>
+                            </div>
+                        </li>
+                        <li class="resource-item">
+                            <div class="resource-info">
+                                <span class="resource-type">XLSX</span>
+                                <div>
+                                    <span class="resource-title">보안로그 분석 결과서</span>
+                                    <span class="resource-note">담당 업무 · 로그 분석 및 판단 근거</span>
+                                </div>
+                            </div>
+                            <div class="resource-actions">
+                                <a class="resource-link" href="jinKim_project2_security_log_analysis.xlsx" download aria-label="보안로그 분석 결과서 다운로드">다운로드</a>
+                            </div>
+                        </li>
+                    </ul>
+                </details>
             </section>
         </div>
     </main>
