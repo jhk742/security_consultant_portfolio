@@ -701,6 +701,124 @@
                 transform: none;
             }
         }
+
+        /* Client-side preview for original Word and Excel files. */
+        #file-preview {
+            width: min(1200px, calc(100% - 24px));
+            height: min(90vh, 1000px);
+            height: min(90dvh, 1000px);
+            max-width: none;
+            max-height: none;
+            padding: 0;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background: var(--surface);
+            color: var(--ink);
+            overflow: hidden;
+        }
+
+        #file-preview[open] {
+            display: flex;
+            flex-direction: column;
+        }
+
+        #file-preview::backdrop {
+            background: rgba(0, 0, 0, 0.78);
+        }
+
+        .preview-bar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        #preview-title {
+            flex: 1;
+            margin: 0;
+            min-width: 0;
+            font-size: 1rem;
+            overflow-wrap: anywhere;
+        }
+
+        #file-preview button, #file-preview select {
+            font: inherit;
+            cursor: pointer;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            padding: 6px 10px;
+            background: var(--surface);
+            color: var(--ink);
+        }
+
+        #file-preview button:disabled {
+            opacity: .45;
+            cursor: default;
+        }
+
+        #preview-status {
+            margin: 0;
+            padding: 10px 16px;
+            color: var(--muted);
+            font-size: .85rem;
+        }
+
+        #preview-content {
+            flex: 1;
+            min-height: 0;
+            overflow: auto;
+            background: #fff;
+            color: #17201b;
+        }
+
+        #preview-content iframe {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .sheet-controls {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 10px;
+            background: var(--surface);
+            color: var(--ink);
+            position: sticky;
+            top: 0;
+            left: 0;
+            z-index: 2;
+        }
+
+        .sheet-controls select { max-width: 100%; }
+        .sheet-page { font-size: .8rem; }
+
+        .sheet-table {
+            border-collapse: collapse;
+            font: 13px/1.5 "맑은 고딕", sans-serif;
+        }
+
+        .sheet-table th, .sheet-table td {
+            min-width: 80px;
+            max-width: 420px;
+            padding: 6px 10px;
+            border: 1px solid #d7ded9;
+            vertical-align: top;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .sheet-table th {
+            color: #34513e;
+            background: #edf3ef;
+            font-weight: 600;
+        }
+
+        .sheet-table td { background: #fff; }
+
     </style>
 </head>
 
@@ -848,6 +966,7 @@
                                 </div>
                             </div>
                             <div class="resource-actions">
+                                <a class="resource-link" href="jinKim_sec_appliance_vuln_assessment.xlsx" data-preview="xlsx" aria-label="보안장비 취약점 상세결과보고서 보기">보기</a>
                                 <a class="resource-link" href="jinKim_sec_appliance_vuln_assessment.xlsx" download aria-label="보안장비 취약점 상세결과보고서 다운로드">다운로드</a>
                             </div>
                         </li>
@@ -860,8 +979,8 @@
                                 </div>
                             </div>
                             <div class="resource-actions">
-                                <a class="resource-link" href="jinKim_project2_final_result_report.pdf" target="_blank" rel="noopener" aria-label="최종 결과보고서 PDF 보기">PDF 보기</a>
-                                <a class="resource-link" href="jinKim_project2_final_result_report.docx" download aria-label="최종 결과보고서 DOCX 다운로드">DOCX 다운로드</a>
+                                <a class="resource-link" href="jinKim_project2_final_result_report.pdf" target="_blank" rel="noopener" aria-label="최종 결과보고서 보기">보기</a>
+                                <a class="resource-link" href="jinKim_project2_final_result_report.docx" download aria-label="최종 결과보고서 다운로드">다운로드</a>
                             </div>
                         </li>
                         <li class="resource-item">
@@ -873,7 +992,8 @@
                                 </div>
                             </div>
                             <div class="resource-actions">
-                                <a class="resource-link" href="jinKim_project2_integration_verification_result_report.docx" download aria-label="통합검증 결과보고서 DOCX 다운로드">다운로드</a>
+                                <a class="resource-link" href="jinKim_project2_integration_verification_result_report.docx" data-preview="docx" aria-label="통합검증 결과보고서 보기">보기</a>
+                                <a class="resource-link" href="jinKim_project2_integration_verification_result_report.docx" download aria-label="통합검증 결과보고서 다운로드">다운로드</a>
                             </div>
                         </li>
                         <li class="resource-item">
@@ -898,6 +1018,7 @@
                                 </div>
                             </div>
                             <div class="resource-actions">
+                                <a class="resource-link" href="jinKim_project2_sec_log_analysis_report.xlsx" data-preview="xlsx" aria-label="보안로그 분석 결과서 보기">보기</a>
                                 <a class="resource-link" href="jinKim_project2_sec_log_analysis_report.xlsx" download aria-label="보안로그 분석 결과서 다운로드">다운로드</a>
                             </div>
                         </li>
@@ -910,6 +1031,211 @@
     <footer>
         Copyright © 2026 김진형. All Rights Reserved.
     </footer>
+
+
+    <dialog id="file-preview" aria-labelledby="preview-title">
+        <div class="preview-bar">
+            <h2 id="preview-title"></h2>
+            <a id="preview-download" class="resource-link" download>다운로드</a>
+            <button id="preview-close" type="button" autofocus>닫기</button>
+        </div>
+        <p id="preview-status" role="status" aria-live="polite"></p>
+        <div id="preview-content"></div>
+    </dialog>
+
+    <script>
+        (() => {
+            const dialog = document.getElementById("file-preview");
+            const title = document.getElementById("preview-title");
+            const status = document.getElementById("preview-status");
+            const content = document.getElementById("preview-content");
+            const download = document.getElementById("preview-download");
+            const scripts = new Map();
+            let request = null;
+
+            // Only load the viewer when a visitor requests a preview.
+            function loadScript(url) {
+                if (!scripts.has(url)) {
+                    scripts.set(url, new Promise((resolve, reject) => {
+                        const script = document.createElement("script");
+                        script.src = url;
+                        script.onload = resolve;
+                        script.onerror = () => {
+                            scripts.delete(url);
+                            script.remove();
+                            reject(new Error("미리보기 모듈을 불러오지 못했습니다."));
+                        };
+                        document.head.appendChild(script);
+                    }));
+                }
+                return scripts.get(url);
+            }
+
+            async function loadWordViewer() {
+                if (window.docx?.renderAsync) return;
+                await loadScript("https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js");
+                await loadScript("https://cdn.jsdelivr.net/npm/docx-preview@0.3.7/dist/docx-preview.min.js");
+                if (!window.docx?.renderAsync) throw new Error("Word 미리보기 모듈을 불러오지 못했습니다.");
+            }
+
+            async function loadExcelViewer() {
+                if (window.XLSX) return;
+                await loadScript("https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js");
+                if (!window.XLSX) throw new Error("Excel 미리보기 모듈을 불러오지 못했습니다.");
+            }
+
+            function element(tag, text, className) {
+                const node = document.createElement(tag);
+                if (text !== undefined) node.textContent = text;
+                if (className) node.className = className;
+                return node;
+            }
+
+            async function renderWord(blob, signal) {
+                await loadWordViewer();
+                if (signal.aborted) return;
+                // Isolate Word's own document styles from the portfolio.
+                const frame = document.createElement("iframe");
+                frame.title = "Word 문서 미리보기";
+                frame.setAttribute("sandbox", "allow-same-origin");
+                const ready = new Promise(resolve => frame.addEventListener("load", resolve, {once: true}));
+                frame.srcdoc = '<!doctype html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>body{margin:0;background:#e3e8e4;overflow:auto}</style></head><body><div id="word-styles"></div><div id="word-body"></div></body></html>';
+                content.appendChild(frame);
+                await ready;
+                if (signal.aborted) return;
+                const doc = frame.contentDocument;
+                await window.docx.renderAsync(blob, doc.getElementById("word-body"),
+                    doc.getElementById("word-styles"), {inWrapper: true, breakPages: true, renderAltChunks: false});
+            }
+
+            async function renderExcel(blob, signal) {
+                await loadExcelViewer();
+                if (signal.aborted) return;
+                const buffer = await blob.arrayBuffer();
+                if (signal.aborted) return;
+                const X = window.XLSX;
+                const workbook = X.read(buffer, {type: "array"});
+                const controls = element("div", undefined, "sheet-controls");
+                const sheetPicker = element("select");
+                sheetPicker.setAttribute("aria-label", "워크시트 선택");
+                workbook.SheetNames.forEach((name, index) => {
+                    const option = element("option", name);
+                    option.value = String(index);
+                    sheetPicker.appendChild(option);
+                });
+                const prev = element("button", "이전");
+                prev.type = "button";
+                const next = element("button", "다음");
+                next.type = "button";
+                const pageInfo = element("span", "", "sheet-page");
+                controls.append(sheetPicker, prev, pageInfo, next);
+                const grid = element("div");
+                content.append(controls, grid);
+                let sheet, range, page = 0;
+                const pageRows = 100;
+
+                function drawPage() {
+                    grid.replaceChildren();
+                    if (!range) {
+                        grid.appendChild(element("p", "표시할 데이터가 없습니다."));
+                        pageInfo.textContent = "";
+                        prev.disabled = next.disabled = true;
+                        return;
+                    }
+                    const first = range.s.r + page * pageRows;
+                    const last = Math.min(first + pageRows - 1, range.e.r);
+                    const table = element("table", undefined, "sheet-table");
+                    const head = table.createTHead().insertRow();
+                    head.appendChild(element("th", ""));
+                    for (let c = range.s.c; c <= range.e.c; c++) {
+                        head.appendChild(element("th", X.utils.encode_col(c)));
+                    }
+                    const tbody = table.createTBody();
+                    for (let r = first; r <= last; r++) {
+                        const row = tbody.insertRow();
+                        row.appendChild(element("th", String(r + 1)));
+                        for (let c = range.s.c; c <= range.e.c; c++) {
+                            const cell = sheet[X.utils.encode_cell({r, c})];
+                            const td = row.insertCell();
+                            td.textContent = cell ? X.utils.format_cell(cell) : "";
+                        }
+                    }
+                    grid.appendChild(table);
+                    pageInfo.textContent = (first + 1) + "–" + (last + 1) + " / " + (range.e.r + 1) + "행";
+                    prev.disabled = page === 0;
+                    next.disabled = last === range.e.r;
+                    content.scrollTop = 0;
+                }
+
+                function selectSheet() {
+                    sheet = workbook.Sheets[workbook.SheetNames[Number(sheetPicker.value)]];
+                    // Ignore empty formatting-only rows/columns.
+                    range = null;
+                    for (const key of Object.keys(sheet || {})) {
+                        if (key.startsWith("!")) continue;
+                        const cell = sheet[key];
+                        if (cell.v === undefined || cell.v === null || cell.v === "") continue;
+                        const pos = X.utils.decode_cell(key);
+                        if (!range) range = {s: {...pos}, e: {...pos}};
+                        else {
+                            range.s.r = Math.min(range.s.r, pos.r);
+                            range.s.c = Math.min(range.s.c, pos.c);
+                            range.e.r = Math.max(range.e.r, pos.r);
+                            range.e.c = Math.max(range.e.c, pos.c);
+                        }
+                    }
+                    page = 0;
+                    drawPage();
+                }
+
+                sheetPicker.addEventListener("change", selectSheet);
+                prev.addEventListener("click", () => { if (page > 0) { page--; drawPage(); } });
+                next.addEventListener("click", () => { if (!next.disabled) { page++; drawPage(); } });
+                selectSheet();
+            }
+
+            document.querySelectorAll("a[data-preview]").forEach(link => {
+                link.addEventListener("click", async event => {
+                    event.preventDefault();
+                    if (request) request.abort();
+                    request = new AbortController();
+                    const signal = request.signal;
+                    title.textContent = link.closest(".resource-item").querySelector(".resource-title").textContent;
+                    download.href = link.href;
+                    content.replaceChildren();
+                    status.textContent = "문서를 불러오는 중입니다…";
+                    if (!dialog.open) dialog.showModal();
+
+                    try {
+                        const response = await fetch(link.href, {signal, credentials: "same-origin"});
+                        if (!response.ok) throw new Error("파일을 불러오지 못했습니다. (HTTP " + response.status + ")");
+                        const blob = await response.blob();
+                        if (signal.aborted) return;
+                        if (link.dataset.preview === "docx") {
+                            await renderWord(blob, signal);
+                        } else {
+                            await renderExcel(blob, signal);
+                        }
+                        if (!signal.aborted) status.textContent = link.dataset.preview === "xlsx"
+                            ? "셀 데이터 미리보기 · 서식 및 이미지는 원본 파일에서 확인할 수 있습니다."
+                            : "문서 미리보기 · 일부 서식은 원본과 다를 수 있습니다.";
+                    } catch (error) {
+                        if (!signal.aborted) {
+                            content.replaceChildren();
+                            status.textContent = "미리보기를 열지 못했습니다. " + error.message + " 원본 다운로드를 이용해 주세요.";
+                        }
+                    }
+                });
+            });
+
+            document.getElementById("preview-close").addEventListener("click", () => dialog.close());
+            dialog.addEventListener("close", () => {
+                if (request) request.abort();
+                request = null;
+                content.replaceChildren();
+            });
+        })();
+    </script>
 
 </body>
 </html>
