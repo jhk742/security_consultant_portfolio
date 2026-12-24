@@ -6,88 +6,355 @@
     <title>김진형 | Jin Hyeong Kim | PORTFOLIO</title>
 
     <style>
+        :root {
+            --teal: #14685b;
+            --hero-mint: #e1f2e9;
+            --ink: #25433a;
+            --muted: #536b62;
+            --accent: #d7815f;
+            --accent-dark: #9c4732;
+            --surface: #ffffff;
+            --background: #faf8f3;
+            --border: #d9e5dc;
+            --radius: 16px;
+            --shadow: 0 10px 30px rgba(37, 67, 58, 0.075);
+        }
+
         * {
             box-sizing: border-box;
         }
 
         body {
             margin: 0;
-            font-family: "맑은 고딕", sans-serif;
-            background-color: #f4f6f9;
-            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            font-family: "Pretendard", "Noto Sans KR", "맑은 고딕",
+                         "Malgun Gothic", -apple-system, BlinkMacSystemFont,
+                         "Segoe UI", sans-serif;
+            background-color: var(--background);
+            color: var(--ink);
+            -webkit-font-smoothing: antialiased;
+            line-height: 1.65;
         }
 
         header {
-            background-color: #172b4d;
-            color: white;
-            text-align: center;
-            padding: 50px 20px;
+            position: relative;
+            overflow: hidden;
+            padding: 66px 24px 70px;
+            color: var(--ink);
+            background:
+                radial-gradient(ellipse at 93% 12%, rgba(224, 164, 119, 0.27), transparent 48%),
+                linear-gradient(120deg, var(--hero-mint), #ecf6ed 60%, #fff1da);
+            border-top: 4px solid var(--accent);
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background-image:
+                linear-gradient(rgba(30, 96, 80, 0.065) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(30, 96, 80, 0.065) 1px, transparent 1px);
+            background-size: 44px 44px;
+            mask-image: linear-gradient(90deg, transparent 25%, black);
+        }
+
+        .header-inner {
+            position: relative;
+            max-width: 1120px;
+            margin: 0 auto;
+        }
+
+        .eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 0 0 12px;
+            color: var(--accent-dark);
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+        }
+
+        .eyebrow::before {
+            content: "";
+            flex: 0 0 28px;
+            height: 2px;
+            background-color: var(--accent);
         }
 
         header h1 {
-            margin: 15px 0;
+            margin: 0 0 12px;
+            font-size: clamp(2rem, 5.5vw, 3.35rem);
+            font-weight: 750;
+            line-height: 1.25;
+            letter-spacing: -0.045em;
+        }
+
+        .role {
+            margin: 0 0 18px;
+            color: #355d50;
+            font-size: clamp(1rem, 2vw, 1.15rem);
+            font-weight: 500;
+        }
+
+        .credentials {
+            display: grid;
+            gap: 7px;
+            max-width: 100%;
+            margin: 0 0 22px;
+            padding: 0;
+            list-style: none;
+        }
+
+        .credential {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            column-gap: 9px;
+            row-gap: 0;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .credential strong {
+            color: var(--ink);
+            font-weight: 700;
+        }
+
+        .credential .degree {
+            color: #49665b;
+        }
+
+        .credential.award {
+            margin-top: 4px;
+        }
+
+        .credential.award .degree {
+            color: var(--accent-dark);
+            font-weight: 700;
+        }
+
+        .email {
+            display: inline-block;
+            margin: 0;
+            padding-top: 16px;
+            border-top: 1px solid rgba(37, 67, 58, 0.20);
+            color: #49665b;
+            font-size: 0.92rem;
+            letter-spacing: 0.01em;
+            overflow-wrap: anywhere;
         }
 
         .container {
-            max-width: 1000px;
-            margin: 30px auto;
-            padding: 20px;
+            width: 100%;
+            max-width: 1168px;
+            margin: 0 auto;
+            padding: 45px 24px 64px;
+            flex: 1;
+        }
+
+        .container h2 {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin: 0 0 22px;
+            font-size: 1.12rem;
+            font-weight: 800;
+            letter-spacing: 0.075em;
+            line-height: 1.4;
+        }
+
+        .container h2::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background-color: var(--border);
+        }
+
+        .projects {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px;
         }
 
         .project {
-            background-color: white;
-            border: 1px solid #e1e5eb;
-            border-radius: 10px;
-            padding: 25px;
-            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            min-width: 0;
+            position: relative;
+            overflow: hidden;
+            padding: 30px;
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            transition: transform 180ms ease, box-shadow 180ms ease,
+                        border-color 180ms ease;
+        }
+
+        .project::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 30px;
+            width: 38px;
+            height: 3px;
+            border-radius: 0 0 3px 3px;
+            background-color: var(--accent);
+        }
+
+        .project:hover {
+            transform: translateY(-3px);
+            border-color: #aacbbb;
+            box-shadow: 0 14px 34px rgba(37, 67, 58, 0.12);
         }
 
         .number {
-            font-size: 13px;
-            color: #777;
-            font-weight: bold;
+            display: inline-block;
+            margin: 0 0 17px;
+            color: var(--accent-dark);
+            font-size: 0.73rem;
+            font-weight: 800;
+            letter-spacing: 0.13em;
         }
 
         .project h3 {
-            color: #172b4d;
-            margin: 10px 0;
+            margin: 0;
+            color: var(--teal);
+            font-size: clamp(1.15rem, 2.15vw, 1.4rem);
+            font-weight: 750;
+            letter-spacing: -0.035em;
+            line-height: 1.5;
+            word-break: keep-all;
+            overflow-wrap: anywhere;
+        }
+
+        .project .subtitle {
+            margin: 7px 0 0;
+            color: var(--muted);
+            font-size: 0.91rem;
+            font-weight: 500;
+            letter-spacing: 0;
+            line-height: 1.55;
         }
 
         .project p {
-            color: #666;
-            line-height: 1.7;
+            margin: 20px 0 25px;
+            color: #4c6259;
+            font-size: 0.98rem;
+            line-height: 1.8;
+            word-break: keep-all;
+            overflow-wrap: anywhere;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            margin-top: auto;
+            padding-top: 21px;
+            border-top: 1px solid #e4ece4;
         }
 
         .button {
-            display: inline-block;
-            padding: 12px 18px;
-            margin: 5px 5px 5px 0;
-            background-color: #172b4d;
-            color: white;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 45px;
+            padding: 10px 19px;
+            border: 1px solid var(--teal);
+            border-radius: 8px;
+            background-color: var(--teal);
+            color: #ffffff;
+            font-size: 0.875rem;
+            font-weight: 650;
             text-decoration: none;
-            border-radius: 5px;
-            font-size: 14px;
+            text-align: center;
+            transition: background-color 160ms ease, color 160ms ease,
+                        border-color 160ms ease, box-shadow 160ms ease;
         }
 
         .button:hover {
-            background-color: #345580;
+            background-color: #0d5147;
+            border-color: #0d5147;
+            box-shadow: 0 4px 12px rgba(37, 67, 58, 0.15);
         }
 
-        .download {
+        .button.download {
             background-color: white;
-            color: #172b4d;
-            border: 1px solid #172b4d;
+            color: var(--teal);
+            border-color: #afcbbf;
         }
 
-        .download:hover {
-            background-color: #e8edf5;
+        .button.download:hover {
+            background-color: #eaf5ee;
+            border-color: #7aafa0;
+        }
+
+        .button:focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 3px;
         }
 
         footer {
+            margin-top: auto;
+            padding: 24px;
+            border-top: 1px solid var(--border);
+            background-color: #eef4ed;
+            color: var(--muted);
+            font-size: 0.8rem;
             text-align: center;
-            color: #777;
-            padding: 30px;
-            font-size: 13px;
+        }
+
+        @media (max-width: 760px) {
+            header {
+                padding: 46px 20px 48px;
+            }
+
+            .container {
+                padding: 32px 20px 44px;
+            }
+
+            .projects {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .project {
+                padding: 24px;
+            }
+
+            .project::before {
+                left: 24px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .actions {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .button {
+                width: 100%;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .project,
+            .button {
+                transition: none;
+            }
+
+            .project:hover {
+                transform: none;
+            }
         }
     </style>
 </head>
@@ -95,65 +362,85 @@
 <body>
 
     <header>
-        <p>INFORMATION SECURITY</p>
-        <h1>김진형 PORTFOLIO</h1>
-        <p>정보보안 컨설턴트 지원자 / 모의해킹</p>
-        <p>jimbom0219@gmail.com</p>
+        <div class="header-inner">
+            <p class="eyebrow">INFORMATION SECURITY</p>
+            <h1>김진형 PORTFOLIO</h1>
+            <p class="role">정보보안 컨설턴트 지원자 / 모의해킹</p>
+            <ul class="credentials">
+                <li class="credential">
+                    <strong>Georgia Tech</strong>
+                    <span class="degree">— M.S. in Cybersecurity</span>
+                </li>
+                <li class="credential">
+                    <strong>New York University (NYU)</strong>
+                    <span class="degree">— B.S. in Computer Science</span>
+                </li>
+                <li class="credential award">
+                    <strong>Korea IT Academy</strong>
+                    <span class="degree">— 최우수 수료자</span>
+                </li>
+            </ul>
+            <p class="email">jimbom0219@gmail.com</p>
+        </div>
     </header>
 
     <main class="container">
-
         <h2>PROJECT PORTFOLIO</h2>
-        
-        <section class="project">
-            <span class="number">PROJECT 01</span>
 
-            <h3>정보시스템 취약점 진단 및 모의해킹 </h3>
-            <h3>(Assessing Information System Vulnerabilties / PenTesting</h3>
+        <div class="projects">
+            <section class="project">
+                <span class="number">PROJECT 01</span>
 
-            <p>
-                Linux, Windows, 취약점 진단 및 개선
-            </p>
+                <h3>정보시스템 취약점 진단 및 모의해킹 </h3>
+                <h3 class="subtitle">(Assessing Information System Vulnerabilties / PenTesting</h3>
 
-            <a href="project03.pdf"
-               target="_blank"
-               rel="noopener"
-               class="button">
-                포트폴리오 보기
-            </a>
+                <p>
+                    Linux, Windows, 취약점 진단 및 개선
+                </p>
 
-            <a href="project03.pdf"
-               download
-               class="button download">
-                PDF 다운로드
-            </a>
-        </section>
+                <div class="actions">
+                    <a href="project03.pdf"
+                       target="_blank"
+                       rel="noopener"
+                       class="button">
+                        포트폴리오 보기
+                    </a>
 
-        <section class="project">
-            <span class="number">PROJECT 02</span>
+                    <a href="project03.pdf"
+                       download
+                       class="button download">
+                        PDF 다운로드
+                    </a>
+                </div>
+            </section>
 
-            <h3>최종 통합 보안 프로젝트</h3>
-            <h3>Final Project</h3>
+            <section class="project">
+                <span class="number">PROJECT 02</span>
 
-            <p>
-                AS-IS 분석, TO-BE 설계 및 구축,
-                취약점 진단, 개선, 이행점검
-            </p>
+                <h3>최종 통합 보안 프로젝트</h3>
+                <h3 class="subtitle">Final Project</h3>
 
-            <a href="project04.pdf"
-               target="_blank"
-               rel="noopener"
-               class="button">
-                포트폴리오 보기
-            </a>
+                <p>
+                    AS-IS 분석, TO-BE 설계 및 구축,
+                    취약점 진단, 개선, 이행점검
+                </p>
 
-            <a href="project04.pdf"
-               download
-               class="button download">
-                PDF 다운로드
-            </a>
-        </section>
+                <div class="actions">
+                    <a href="project04.pdf"
+                       target="_blank"
+                       rel="noopener"
+                       class="button">
+                        포트폴리오 보기
+                    </a>
 
+                    <a href="project04.pdf"
+                       download
+                       class="button download">
+                        PDF 다운로드
+                    </a>
+                </div>
+            </section>
+        </div>
     </main>
 
     <footer>
